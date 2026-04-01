@@ -6,7 +6,8 @@ namespace AssetStudio
 {
     public class UnityCN
     {
-        private const string Signature = "#$unity3dchina!@";
+         private const string Signature = "#$unity3dchina!@";
+        private const string ManjuuSignature = "#$manjuuunity*!@";
 
         private static ICryptoTransform Encryptor;
 
@@ -29,7 +30,7 @@ namespace AssetStudio
 
             var str = Encoding.UTF8.GetString(signatureBytes);
             Logger.Verbose($"解密的签名是{str}");
-            if (str != Signature)
+            if (str != Signature && str != ManjuuSignature)
             {
                 throw new Exception($"无效签名,预期为{Signature}但是反而得到{str}");
             }
